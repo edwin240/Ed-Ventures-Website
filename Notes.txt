@@ -46,3 +46,9 @@ py generate-image-manifest.py
 -make photos take up more of the page
 -landing page quote button
 All complete 11/5/26
+
+11/28/26 
+make navigation bar buttons larger
+change name to edwinarevalo.com
+add small photo icon logo to website preview thing
+add Willy dinning room table to website (come up with name) magnum opus

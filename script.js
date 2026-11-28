@@ -486,7 +486,8 @@ const applySoldToCatalogCard = (card, item) => {
 
 const items = {
   //FURNITURE LIBRARY//
-  'cherry-dining-table': ['sold', 'Furniture', '8ft River Dining Table', '$5,200', '96 in L × 48 in W × 30 in H', 'Aneja_Dining_Table', 'Black Cherry · Dining', 'A statement dining table shaped from rich cherry with a natural live edge and a dark resin river. Built for long dinners and everyday life.'],
+  'cherry-dining-table': ['sold', 'Furniture', '8ft River Dining Table', '$4,800', '96 in L × 48 in W × 30 in H', 'Aneja_Dining_Table', 'Black Cherry · Dining', 'A statement dining table shaped from rich cherry with a natural live edge and a dark resin river. Built for long dinners and everyday life.'],
+  'elm-dining-table': ['sold', 'Furniture', 'Elm Dining Table', '$5,100', '80 in L × 44 in W × 30 in H', 'Elm_Dining_Table', 'Siberian Elm · Dining', 'An 80 × 44-inch dining table crafted from Siberian elm, with natural grain that brings warmth and character to the generously sized top. At 30 inches high, it is made for everyday dining and shared gatherings. This piece has sold; contact us to discuss a custom table inspired by it.'],
   'waterfall-coffee-table': ['sold', 'Furniture', 'XL Waterfall Coffee Table', '$3,850', '68 in L × 30 in W × 16 in H', 'Aneja_Coffee_Table', 'Black Cherry · Living room', 'A low-profile live edge coffee table that brings the grain and character of the slab into focus. Finished with durable natural oil.'],
   'poplar-desk': ['sold', 'Furniture', 'Adjustable Live Edge Computer Desk', '$1,950', '76 in L × 28.5 in W × 26-56 in H', 'Poplar_Desk', 'Poplar · Office', 'A live-edge adjustable height poplar computer desk with a black resin river running through the slab. Built for daily work with a durable finish and a surface made to hold up to monitors, books, and everyday use. Features adjustable height with dual motor legs that can withstand up to 500lbs'],
   'walnut-computer-desk': ['sold', 'Furniture', 'Walnut Live Edge Computer Desk', '$2,150', '68 in L × 26 in W × 26-56 in H', 'Walnut_Computer_Desk', 'Walnut · Office', 'A walnut live-edge computer desk shaped to show the natural movement of the slab. Finished for everyday use with room to work comfortably and display the warmth of the wood.'],
@@ -642,6 +643,7 @@ if (detailImage) {
     ],
     // FURNITURE..//
     Aneja_Dining_Table: 'images/Furniture/Aneja Dining Table/images.json',
+    Elm_Dining_Table: 'images/Furniture/Elm Dining Table/images.json',
     Aneja_Coffee_Table: 'images/Furniture/Aneja Coffee Table/images.json',
     Poplar_Desk: 'images/Furniture/Poplar Desk/images.json',
     Infinity_Coffee_Table: 'images/Furniture/Infinity Coffee Table/images.json',
@@ -761,7 +763,6 @@ if (detailImage) {
   const inquiryProductPrice = document.querySelector('#inquiry-product-price');
   const inquiryProductSpecs = document.querySelector('#inquiry-product-specs');
   const desiredProduct = document.querySelector('#inquiry-desired-product');
-  const inquiryBudget = document.querySelector('#inquiry-budget');
   const interestValue = item[ITEM.CATEGORY] === 'Furniture'
     ? 'furniture'
     : item[ITEM.CATEGORY] === 'Photography' ? 'photography' : 'other';
@@ -774,14 +775,6 @@ if (detailImage) {
   if (inquiryProductTitle) inquiryProductTitle.textContent = item[ITEM.TITLE];
   if (inquiryProductPrice) inquiryProductPrice.textContent = displayPrice(item);
   if (inquiryProductSpecs) inquiryProductSpecs.textContent = item[ITEM.SPECS];
-  if (inquiryBudget) {
-    const priceValue = Number(String(item[ITEM.PRICE]).replace(/[^\d.]/g, ''));
-    if (Number.isFinite(priceValue) && priceValue > 0) {
-      inquiryBudget.value = priceValue < 1000
-        ? 'under-1000'
-        : priceValue < 3000 ? '1000-3000' : priceValue < 5000 ? '3000-5000' : '5000-plus';
-    }
-  }
   const imageElement = document.querySelector('#detail-image');
   const galleryTrack = document.querySelector('#gallery-track');
   const countElement = document.querySelector('#gallery-count');

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta name="description" content="Get in touch with Edwin Arevalo about furniture, photography, or custom work." />
   <title>Contact | Edwin Arevalo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +34,7 @@
         </figure>
         <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
           <input type="hidden" name="access_key" value="f794c809-c80a-4c20-8220-d9cdeaae482d" />
-          <input type="hidden" name="subject" value="New inquiry from edwinslens.com" />
+          <input type="hidden" name="subject" value="New inquiry from edwinarevalo.com" />
           <input type="hidden" name="from_name" value="Edwin Arevalo Website" />
           <input type="checkbox" name="botcheck" class="contact-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <p class="eyebrow">Contact</p>
@@ -64,13 +65,7 @@
             </label>
             <label class="form-field">
               <span>Budget range <small>(optional)</small></span>
-              <select name="budget">
-                <option value="" selected>Select a budget</option>
-                <option value="under-1000">Under $1,000</option>
-                <option value="1000-3000">$1,000 &ndash; $3,000</option>
-                <option value="3000-5000">$3,000 &ndash; $5,000</option>
-                <option value="5000-plus">$5,000+</option>
-              </select>
+              <input type="text" name="budget" placeholder="Enter an amount or range" />
             </label>
           </div>
           <label class="form-field">

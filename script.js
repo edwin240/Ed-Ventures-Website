@@ -484,42 +484,86 @@ const applySoldToCatalogCard = (card, item) => {
   }
 };
 
-const items = {
-  //FURNITURE LIBRARY//
-  'cherry-dining-table': ['sold', 'Furniture', '8ft River Dining Table', '$4,800', '96 in L × 48 in W × 30 in H', 'Aneja_Dining_Table', 'Black Cherry · Dining', 'A statement dining table shaped from rich cherry with a natural live edge and a dark resin river. Built for long dinners and everyday life.'],
-  'elm-dining-table': ['sold', 'Furniture', 'Elm Dining Table', '$5,100', '80 in L × 44 in W × 30 in H', 'Elm_Dining_Table', 'Siberian Elm · Dining', 'An 80 × 44-inch dining table crafted from Siberian elm, with natural grain that brings warmth and character to the generously sized top. At 30 inches high, it is made for everyday dining and shared gatherings. This piece has sold; contact us to discuss a custom table inspired by it.'],
-  'waterfall-coffee-table': ['sold', 'Furniture', 'XL Waterfall Coffee Table', '$3,850', '68 in L × 30 in W × 16 in H', 'Aneja_Coffee_Table', 'Black Cherry · Living room', 'A low-profile live edge coffee table that brings the grain and character of the slab into focus. Finished with durable natural oil.'],
-  'poplar-desk': ['sold', 'Furniture', 'Adjustable Live Edge Computer Desk', '$1,950', '76 in L × 28.5 in W × 26-56 in H', 'Poplar_Desk', 'Poplar · Office', 'A live-edge adjustable height poplar computer desk with a black resin river running through the slab. Built for daily work with a durable finish and a surface made to hold up to monitors, books, and everyday use. Features adjustable height with dual motor legs that can withstand up to 500lbs'],
-  'walnut-computer-desk': ['sold', 'Furniture', 'Walnut Live Edge Computer Desk', '$2,150', '68 in L × 26 in W × 26-56 in H', 'Walnut_Computer_Desk', 'Walnut · Office', 'A walnut live-edge computer desk shaped to show the natural movement of the slab. Finished for everyday use with room to work comfortably and display the warmth of the wood.'],
-  'infinity-coffee-table': ['available', 'Furniture', '"Infinity" Coffee Table', '$2,000', '48 in L × 29 in W × 16 in H', 'Infinity_Coffee_Table', 'Olivewood · Living Room', 'An olivewood coffee table with a sculptural "infinity" form steel base. The flowing silhouette and rich olivewood grain make it a focal point for a living room while staying low and practical for everyday use. The base is made from a single piece of 2 inch square steel that wraps around, connecting where it started to create a infinite loop. Entirely handmade in Rockville, MD this piece is completely original and one-of-one. There will never be another piece like this anywhere in the world.'],
-  'maple-console-table': ['available', 'Furniture', 'Maple Console Table', '$1,150', '54 in L × 14 in W × 30 in H', 'furniture', 'Maple · Entryway', 'A slim console table with a clean silhouette and a broad maple top. Designed for hallways, studios, and thoughtful display.'],
-  //PHOTOGRAPHY LIBRARY//
-  'corporate-headshots': ['available', 'Photography', 'Corporate Headshots', 'From $200', '60–90 minute session · 8 edited images', 'Headshots', 'People · Professional', 'Polished, relaxed headshots for teams, founders, and professionals. Includes planning, a focused studio or on-location session, and edited final images.'],
-  'engagement-session': ['available', 'Photography', 'Engagement Session', 'From $300', '90 minute session · ~35 edited images', 'Engagement', 'People · Couples', 'A relaxed outdoor session that captures your connection without forcing the moment. We will plan a location and simple visual direction together.'],
-  'graduation-photoshoot': ['available', 'Photography', 'Graduation Shoot', 'From $250', '90 minute session · 25 edited images', 'Graduation', 'People · Celebration', 'A confident, expressive graduation session that feels like you. We focus on the milestone, your personality, and the photos that will still feel current years from now.'],
-  'birthday-photoshoot': ['available', 'Photography', 'Birthday Shoot', 'From $300', '90 minute session · 30 edited images', 'Birthday', 'People · Celebration', 'A joyful birthday session filled with laughter, movement, and the candid details that make the day feel real. Perfect for kids, teens, or adults wanting a clean, playful portrait set.'],
-  'couples-photoshoot': ['available', 'Photography', 'Couples Shoot', 'From $300', '90 minute session · 30 edited images', 'Couples', 'People · Couples', 'An easygoing couples session focused on genuine connection and natural emotion. We photograph the moments that feel effortless, romantic, and uniquely yours.'],
+// Product and gallery data is JSON so the detail page and PHP share previews read the same source.
+const PRODUCT_DATA_JSON = String.raw`{
+  "items": {
+    "cherry-dining-table": ["sold", "Furniture", "8ft River Dining Table", "$4,800", "96 in L × 48 in W × 30 in H", "Aneja_Dining_Table", "Black Cherry · Dining", "A statement dining table shaped from rich cherry with a natural live edge and a dark resin river. Built for long dinners and everyday life."],
+    "elm-dining-table": ["sold", "Furniture", "Elm Dining Table", "$5,100", "80 in L × 44 in W × 30 in H", "Elm_Dining_Table", "Siberian Elm · Dining", "An 80 × 44-inch dining table crafted from Siberian elm, with natural grain that brings warmth and character to the generously sized top. At 30 inches high, it is made for everyday dining and shared gatherings. This piece has sold; contact us to discuss a custom table inspired by it."],
+    "waterfall-coffee-table": ["sold", "Furniture", "XL Waterfall Coffee Table", "$3,850", "68 in L × 30 in W × 16 in H", "Aneja_Coffee_Table", "Black Cherry · Living room", "A low-profile live edge coffee table that brings the grain and character of the slab into focus. Finished with durable natural oil."],
+    "poplar-desk": ["sold", "Furniture", "Adjustable Live Edge Computer Desk", "$1,950", "76 in L × 28.5 in W × 26-56 in H", "Poplar_Desk", "Poplar · Office", "A live-edge adjustable height poplar computer desk with a black resin river running through the slab. Built for daily work with a durable finish and a surface made to hold up to monitors, books, and everyday use. Features adjustable height with dual motor legs that can withstand up to 500lbs"],
+    "walnut-computer-desk": ["sold", "Furniture", "Walnut Live Edge Computer Desk", "$2,150", "68 in L × 26 in W × 26-56 in H", "Walnut_Computer_Desk", "Walnut · Office", "A walnut live-edge computer desk shaped to show the natural movement of the slab. Finished for everyday use with room to work comfortably and display the warmth of the wood."],
+    "infinity-coffee-table": ["available", "Furniture", "\"Infinity\" Coffee Table", "$2,000", "48 in L × 29 in W × 16 in H", "Infinity_Coffee_Table", "Olivewood · Living Room", "An olivewood coffee table with a sculptural \"infinity\" form steel base. The flowing silhouette and rich olivewood grain make it a focal point for a living room while staying low and practical for everyday use. The base is made from a single piece of 2 inch square steel that wraps around, connecting where it started to create a infinite loop. Entirely handmade in Rockville, MD this piece is completely original and one-of-one. There will never be another piece like this anywhere in the world."],
+    "maple-console-table": ["available", "Furniture", "Maple Console Table", "$1,150", "54 in L × 14 in W × 30 in H", "furniture", "Maple · Entryway", "A slim console table with a clean silhouette and a broad maple top. Designed for hallways, studios, and thoughtful display."],
+    "corporate-headshots": ["available", "Photography", "Corporate Headshots", "From $200", "60–90 minute session · 8 edited images", "Headshots", "People · Professional", "Polished, relaxed headshots for teams, founders, and professionals. Includes planning, a focused studio or on-location session, and edited final images."],
+    "engagement-session": ["available", "Photography", "Engagement Session", "From $300", "90 minute session · ~35 edited images", "Engagement", "People · Couples", "A relaxed outdoor session that captures your connection without forcing the moment. We will plan a location and simple visual direction together."],
+    "graduation-photoshoot": ["available", "Photography", "Graduation Shoot", "From $250", "90 minute session · 25 edited images", "Graduation", "People · Celebration", "A confident, expressive graduation session that feels like you. We focus on the milestone, your personality, and the photos that will still feel current years from now."],
+    "birthday-photoshoot": ["available", "Photography", "Birthday Shoot", "From $300", "90 minute session · 30 edited images", "Birthday", "People · Celebration", "A joyful birthday session filled with laughter, movement, and the candid details that make the day feel real. Perfect for kids, teens, or adults wanting a clean, playful portrait set."],
+    "couples-photoshoot": ["available", "Photography", "Couples Shoot", "From $300", "90 minute session · 30 edited images", "Couples", "People · Couples", "An easygoing couples session focused on genuine connection and natural emotion. We photograph the moments that feel effortless, romantic, and uniquely yours."],
+    "branding-business": ["available", "Photography", "Branding & Business", "From $500", "2 hour session · 50 edited images", "business", "Business · Storytelling", "A visual library for your business: portraits, workspace details, products, and the small moments that make your brand feel real."],
+    "product-photography": ["available", "Photography", "Product Photography", "From $300", "Up to 8 products · 20 edited images", "business", "Business · Products", "Clean, tactile product imagery made for websites, launches, social media, and catalogs. We will shape a shot list around your needs."],
+    "real-estate-story": ["available", "Photography", "Real Estate Story", "From $200", "Up to 2,000 sq ft · 25 edited images", "business", "Business · Spaces", "Warm, accurate images that help a property feel like a place. Built for listings, rentals, and spaces that deserve attention."],
+    "creative-direction": ["available", "Other Work", "Creative Direction", "From $750", "Half-day direction · Concept deck · One revision", "creative", "Creative · Strategy", "Shape the visual direction of a launch, campaign, or personal project. Includes concept development, references, and a practical creative plan."],
+    "custom-art-piece": ["available", "Other Work", "Custom Art Piece", "From $600", "Custom scope · 4–8 week lead time", "creative", "Creative · Object", "A one-off handmade object built around your space, story, or idea. We will develop the material, scale, and finish together."],
+    "space-styling": ["available", "Other Work", "Space Styling", "From $900", "One room · Styling plan · Sourcing list", "spaces", "Spaces · Interiors", "Thoughtful styling for a room, studio, or small commercial space. We focus on materials, placement, light, and the feeling people take away."],
+    "brand-story-package": ["available", "Other Work", "Brand Story Package", "From $1,200", "Strategy call · Shoot day · 40 edited assets", "creative", "Creative · Brand", "A compact visual story for an emerging brand, combining creative direction, photography, and a set of launch-ready assets."],
+    "workshop-experience": ["available", "Other Work", "Workshop Experience", "$175 per person", "2.5 hours · Groups of 4–8", "spaces", "Spaces · Learning", "A small-group introduction to making with wood. Guests learn the basics, make a useful object, and leave with something made by hand."],
+    "collaboration-session": ["available", "Other Work", "Collaboration Session", "From $450", "3 hour session · Follow-up notes", "creative", "Creative · Consulting", "A focused working session for artists, makers, and entrepreneurs who want a second set of eyes and a thoughtful creative partner."],
+    "picnic-table": ["sold", "Other Work", "Picnic Table", "$800", "", "Picnic_Table", "Outdoor · Furniture", "A handcrafted outdoor table designed for gathering, shared meals, and time spent outside. Contact us for available finishes, dimensions, and delivery details."],
+    "red-oak-dresser": ["sold", "Other Work", "Red Oak 2 Piece Dresser Set", "$1,500", "", "Red_Oak_Dresser", "Red oak · Storage", "A warm red-oak dresser made to bring practical storage and lasting character to a room. Contact us for dimensions, finish options, and availability."],
+    "cutting-boards": ["sold", "Other Work", "Handcrafted Cutting Board", "", "", "Cutting_Boards", "Kitchen · Cutting boards", "A handcrafted cutting board made for everyday prep and serving. Its natural wood grain brings warmth to the kitchen and moves easily from worktop to table. This piece has sold; contact us to discuss a similar custom board."]
+  },
+  "aliases": {
+    "walnut-dining-table": "cherry-dining-table",
+    "live-edge-coffee-table": "waterfall-coffee-table"
+  },
+  "imageSets": {
+    "furniture": [
+      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=90",
+      "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1400&q=90",
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=90"
+    ],
+    "Aneja_Dining_Table": "images/Furniture/Aneja Dining Table/images.json",
+    "Elm_Dining_Table": "images/Furniture/Elm Dining Table/images.json",
+    "Aneja_Coffee_Table": "images/Furniture/Aneja Coffee Table/images.json",
+    "Poplar_Desk": "images/Furniture/Poplar Desk/images.json",
+    "Infinity_Coffee_Table": "images/Furniture/Infinity Coffee Table/images.json",
+    "Walnut_Computer_Desk": "images/Furniture/Walnut Computer Desk/images.json",
+    "Headshots": "images/Photography/Headshots/images.json",
+    "Engagement": "images/Photography/Engagement/images.json",
+    "Graduation": "images/Photography/Graduation/images.json",
+    "Birthday": "images/Photography/Birthday/images.json",
+    "Couples": "images/Photography/Couples/images.json",
+    "Picnic_Table": "images/Other Work/Picnic Table/images.json",
+    "Red_Oak_Dresser": "images/Other Work/Red Oak Dresser/images.json",
+    "Cutting_Boards": "images/Other Work/Cutting Boards/images.json",
+    "people": [
+      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=90",
+      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=90",
+      "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=90"
+    ],
+    "business": [
+      "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=90",
+      "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1400&q=90",
+      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=90"
+    ],
+    "creative": [
+      "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1400&q=90",
+      "https://images.unsplash.com/photo-1523726491678-bf852e717f6a?auto=format&fit=crop&w=1400&q=90",
+      "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1400&q=90"
+    ],
+    "spaces": [
+      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=90",
+      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1400&q=90",
+      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=90"
+    ]
+  }
+}`;
+const productData = JSON.parse(PRODUCT_DATA_JSON);
+const items = { ...productData.items };
 
-  'branding-business': ['available', 'Photography', 'Branding & Business', 'From $500', '2 hour session · 50 edited images', 'business', 'Business · Storytelling', 'A visual library for your business: portraits, workspace details, products, and the small moments that make your brand feel real.'],
-  'product-photography': ['available', 'Photography', 'Product Photography', 'From $300', 'Up to 8 products · 20 edited images', 'business', 'Business · Products', 'Clean, tactile product imagery made for websites, launches, social media, and catalogs. We will shape a shot list around your needs.'],
-  'real-estate-story': ['available', 'Photography', 'Real Estate Story', 'From $200', 'Up to 2,000 sq ft · 25 edited images', 'business', 'Business · Spaces', 'Warm, accurate images that help a property feel like a place. Built for listings, rentals, and spaces that deserve attention.'],
-  'creative-direction': ['available', 'Other Work', 'Creative Direction', 'From $750', 'Half-day direction · Concept deck · One revision', 'creative', 'Creative · Strategy', 'Shape the visual direction of a launch, campaign, or personal project. Includes concept development, references, and a practical creative plan.'],
-  'custom-art-piece': ['available', 'Other Work', 'Custom Art Piece', 'From $600', 'Custom scope · 4–8 week lead time', 'creative', 'Creative · Object', 'A one-off handmade object built around your space, story, or idea. We will develop the material, scale, and finish together.'],
-  'space-styling': ['available', 'Other Work', 'Space Styling', 'From $900', 'One room · Styling plan · Sourcing list', 'spaces', 'Spaces · Interiors', 'Thoughtful styling for a room, studio, or small commercial space. We focus on materials, placement, light, and the feeling people take away.'],
-  'brand-story-package': ['available', 'Other Work', 'Brand Story Package', 'From $1,200', 'Strategy call · Shoot day · 40 edited assets', 'creative', 'Creative · Brand', 'A compact visual story for an emerging brand, combining creative direction, photography, and a set of launch-ready assets.'],
-  'workshop-experience': ['available', 'Other Work', 'Workshop Experience', '$175 per person', '2.5 hours · Groups of 4–8', 'spaces', 'Spaces · Learning', 'A small-group introduction to making with wood. Guests learn the basics, make a useful object, and leave with something made by hand.'],
-  'collaboration-session': ['available', 'Other Work', 'Collaboration Session', 'From $450', '3 hour session · Follow-up notes', 'creative', 'Creative · Consulting', 'A focused working session for artists, makers, and entrepreneurs who want a second set of eyes and a thoughtful creative partner.'],
-  // Other Work //
-  'picnic-table': ['sold', 'Other Work', 'Picnic Table', '$800', '', 'Picnic_Table', 'Outdoor · Furniture', 'A handcrafted outdoor table designed for gathering, shared meals, and time spent outside. Contact us for available finishes, dimensions, and delivery details.'],
-  'red-oak-dresser': ['sold', 'Other Work', 'Red Oak 2 Piece Dresser Set', '$1,500', '', 'Red_Oak_Dresser', 'Red oak · Storage', 'A warm red-oak dresser made to bring practical storage and lasting character to a room. Contact us for dimensions, finish options, and availability.'],
-  'cutting-boards': ['sold', 'Other Work', 'Handcrafted Cutting Board', '', '', 'Cutting_Boards', 'Kitchen · Cutting boards', 'A handcrafted cutting board made for everyday prep and serving. Its natural wood grain brings warmth to the kitchen and moves easily from worktop to table. This piece has sold; contact us to discuss a similar custom board.'],
-  //'picnic-table': ['sold', 'Other Work', 'Picnic Table', '$800', 'Custom dimensions available', 'Picnic_Table', 'Outdoor · Furniture', 'A handcrafted outdoor table designed for gathering, shared meals, and time spent outside. Contact us for available finishes, dimensions, and delivery details.']
-
-};
-
-// Keep previous URLs working after product slugs were renamed.
-items['walnut-dining-table'] = items['cherry-dining-table'];
-items['live-edge-coffee-table'] = items['waterfall-coffee-table'];
+Object.entries(productData.aliases).forEach(([alias, itemId]) => {
+  items[alias] = items[itemId];
+});
 
 const trackItemSelection = (itemId) => {
   const item = items[itemId];
@@ -625,7 +669,7 @@ document.querySelectorAll('.catalog-card').forEach((card) => {
 });
 
 // ---------------------------------------------------------------------------
-// Detail-page gallery (detail.html only)
+// Detail-page gallery (detail.php only)
 // Loads images from images.json manifests or fallback URL arrays, then builds
 // a swipeable carousel with a thumbnail strip below.
 // ---------------------------------------------------------------------------
@@ -635,72 +679,40 @@ if (detailImage) {
   (async () => {
   // Maps each product's imageSet key (item[ITEM.IMAGE_SET]) to either a local manifest path
   // or a hard-coded URL array for products without their own image folder yet.
-  const imageSets = {
-    furniture: [
-      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=90',
-      'https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1400&q=90',
-      'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=90'
-    ],
-    // FURNITURE..//
-    Aneja_Dining_Table: 'images/Furniture/Aneja Dining Table/images.json',
-    Elm_Dining_Table: 'images/Furniture/Elm Dining Table/images.json',
-    Aneja_Coffee_Table: 'images/Furniture/Aneja Coffee Table/images.json',
-    Poplar_Desk: 'images/Furniture/Poplar Desk/images.json',
-    Infinity_Coffee_Table: 'images/Furniture/Infinity Coffee Table/images.json',
-    Walnut_Computer_Desk: 'images/Furniture/Walnut Computer Desk/images.json',
-
-    // PHOTOGRAPHY..//
-    Headshots: 'images/Photography/Headshots/images.json',
-    Engagement: 'images/Photography/Engagement/images.json',
-    Graduation: 'images/Photography/Graduation/images.json',
-    Birthday: 'images/Photography/Birthday/images.json',
-    Couples: 'images/Photography/Couples/images.json',
-
-    // OTHER WORK..// 
-    Picnic_Table: 'images/Other Work/Picnic Table/images.json',
-    Red_Oak_Dresser: 'images/Other Work/Red Oak Dresser/images.json',
-    Cutting_Boards: 'images/Other Work/Cutting Boards/images.json',
-
-
-    people: [
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=90',
-      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=90',
-      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=90'
-    ],
-    business: [
-      'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=90',
-      'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1400&q=90',
-      'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=90'
-    ],
-    creative: [
-      'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1400&q=90',
-      'https://images.unsplash.com/photo-1523726491678-bf852e717f6a?auto=format&fit=crop&w=1400&q=90',
-      'https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1400&q=90'
-    ],
-    spaces: [
-      'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=90',
-      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1400&q=90',
-      'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=90'
-    ]
-  };
-  // URL param: detail.html?item=product-slug
+  const imageSets = productData.imageSets;
+  // URL param: detail?item=product-slug
   const itemId = new URLSearchParams(window.location.search).get('item');
   const item = items[itemId] || items['cherry-dining-table'];
+  const canonicalLink = document.querySelector('link[rel="canonical"]');
+  if (canonicalLink) {
+    const canonicalItemId = items[itemId] ? itemId : 'cherry-dining-table';
+    canonicalLink.href = `https://edwinarevalo.com/detail?item=${encodeURIComponent(canonicalItemId)}`;
+  }
   const imageSetSource = imageSets[item[ITEM.IMAGE_SET]];
 
   // Fetch images.json when the source is a path; otherwise use the URL array directly.
-  const imageSet = typeof imageSetSource === 'string'
-    ? await fetch(imageSetSource).then((response) => {
-      if (!response.ok) throw new Error(`Could not load ${imageSetSource}`);
+  const fetchImageSet = (source) => {
+    const manifestUrl = new URL(source, window.location.href);
+    manifestUrl.searchParams.set('v', ASSET_VERSION);
+    return fetch(manifestUrl).then((response) => {
+      if (!response.ok) throw new Error(`Could not load ${source}`);
       return response.json();
-    })
+    });
+  };
+  const imageSet = typeof imageSetSource === 'string'
+    ? await fetchImageSet(imageSetSource)
     : imageSetSource;
 
   // Manifests list filenames only — prepend the folder path to build full URLs.
   if (imageSet.full && imageSet.thumbs) {
     const manifestFolder = imageSetSource.substring(0, imageSetSource.lastIndexOf('/') + 1);
-    imageSet.full = imageSet.full.map((filename) => `${manifestFolder}${filename}`);
-    imageSet.thumbs = imageSet.thumbs.map((filename) => `${manifestFolder}${filename}`);
+    const versionedImageUrl = (filename) => {
+      const imageUrl = new URL(`${manifestFolder}${filename}`, window.location.href);
+      imageUrl.searchParams.set('v', ASSET_VERSION);
+      return imageUrl.toString();
+    };
+    imageSet.full = imageSet.full.map(versionedImageUrl);
+    imageSet.thumbs = imageSet.thumbs.map(versionedImageUrl);
   }
   const images = Array.isArray(imageSet) ? imageSet : imageSet.full;
   const thumbnails = Array.isArray(imageSet) ? imageSet : imageSet.thumbs;

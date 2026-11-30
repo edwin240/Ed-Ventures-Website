@@ -1,10 +1,112 @@
+<?php
+$fail = static function ($message) {
+  error_log($message);
+  http_response_code(500);
+  exit('Product details are temporarily unavailable.');
+};
+
+$scriptContents = @file_get_contents(__DIR__ . '/script.js');
+if ($scriptContents === false || !preg_match('/const PRODUCT_DATA_JSON = String\.raw`([\s\S]*?)`;/m', $scriptContents, $matches)) {
+  $fail('Could not read the shared product data block from script.js.');
+}
+
+$productData = json_decode($matches[1], true);
+if (json_last_error() !== JSON_ERROR_NONE || !is_array($productData) || !isset($productData['items'], $productData['aliases'], $productData['imageSets'])) {
+  $fail('The shared product data in script.js is not valid JSON.');
+}
+
+$itemId = $_GET['item'] ?? 'cherry-dining-table';
+if (!is_string($itemId)) {
+  $itemId = 'cherry-dining-table';
+}
+$resolvedItemId = $productData['aliases'][$itemId] ?? $itemId;
+if (!isset($productData['items'][$resolvedItemId])) {
+  $itemId = 'cherry-dining-table';
+  $resolvedItemId = $itemId;
+}
+
+$item = $productData['items'][$resolvedItemId];
+$itemTitle = $item[2] ?? null;
+$itemDescription = $item[7] ?? null;
+$imageSet = $productData['imageSets'][$item[5] ?? ''] ?? null;
+if (!is_string($itemTitle) || !is_string($itemDescription) || (!is_string($imageSet) && !is_array($imageSet))) {
+  $fail('The selected item is missing required product or image data in script.js.');
+}
+
+$imageType = 'image/jpeg';
+if (is_string($imageSet)) {
+  $manifestPath = __DIR__ . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $imageSet);
+  $manifestContents = @file_get_contents($manifestPath);
+  $imageManifest = $manifestContents === false ? null : json_decode($manifestContents, true);
+  if (json_last_error() !== JSON_ERROR_NONE || !is_array($imageManifest) || empty($imageManifest['full'][0]) || !is_string($imageManifest['full'][0])) {
+    $fail('Could not load the first product image from its image manifest.');
+  }
+
+  $imageDirectory = dirname($imageSet);
+  $firstImage = $imageManifest['full'][0];
+  $shareFilename = preg_replace('/-\d+$/', '', pathinfo($firstImage, PATHINFO_FILENAME)) . '-share.jpg';
+  $shareImagePath = $imageDirectory . '/' . $shareFilename;
+  $localShareImage = __DIR__ . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $shareImagePath);
+  if (!is_file($localShareImage)) {
+    $shareImagePath = $imageDirectory . '/' . $firstImage;
+    $imageType = 'image/avif';
+  }
+  $imageUrl = 'https://edwinarevalo.com/' . implode('/', array_map('rawurlencode', explode('/', trim($shareImagePath, '/'))));
+} elseif (isset($imageSet[0]) && is_string($imageSet[0])) {
+  $remoteImage = $imageSet[0];
+  $urlParts = parse_url($remoteImage);
+  if (!is_array($urlParts) || !isset($urlParts['scheme'], $urlParts['host'], $urlParts['path'])) {
+    $fail('The selected product has an invalid remote image URL in script.js.');
+  }
+  $imageQuery = [];
+  parse_str($urlParts['query'] ?? '', $imageQuery);
+  unset($imageQuery['auto']);
+  $imageQuery['fm'] = 'jpg';
+  $imageQuery['fit'] = 'crop';
+  $imageQuery['w'] = 1200;
+  $imageQuery['h'] = 630;
+  $imageQuery['q'] = 85;
+  $imageUrl = $urlParts['scheme'] . '://' . $urlParts['host'] . $urlParts['path'] . '?' . http_build_query($imageQuery, '', '&', PHP_QUERY_RFC3986);
+} else {
+  $fail('The selected product image set in script.js does not contain any images.');
+}
+
+$escape = static function (string $value): string {
+  return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+};
+$pageTitle = $itemTitle . ' | Edwin Arevalo';
+$pageUrl = 'https://edwinarevalo.com/detail?item=' . rawurlencode($itemId);
+?>
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="icon" type="image/svg+xml" href="favicon.svg" /><meta name="description" content="Details for an Edwin Arevalo furniture piece or creative service." /><title>Details | Edwin Arevalo</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="<?= $escape($pageUrl) ?>" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/logos/favicon-32x32.png" />
+  <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/logos/apple-touch-icon.png" />
+  <meta name="description" content="<?= $escape($itemDescription) ?>" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="<?= $escape($pageUrl) ?>" />
+  <meta property="og:title" content="<?= $escape($pageTitle) ?>" />
+  <meta property="og:description" content="<?= $escape($itemDescription) ?>" />
+  <meta property="og:image" content="<?= $escape($imageUrl) ?>" />
+  <meta property="og:image:secure_url" content="<?= $escape($imageUrl) ?>" />
+  <meta property="og:image:type" content="<?= $escape($imageType) ?>" />
+  <?php if ($imageType === 'image/jpeg'): ?>
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <?php endif; ?>
+  <meta property="og:image:alt" content="<?= $escape($itemTitle) ?>" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="<?= $escape($pageTitle) ?>" />
+  <meta name="twitter:description" content="<?= $escape($itemDescription) ?>" />
+  <meta name="twitter:image" content="<?= $escape($imageUrl) ?>" />
+  <meta name="twitter:image:alt" content="<?= $escape($itemTitle) ?>" />
+  <title><?= $escape($pageTitle) ?></title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
   <script src="version.js"></script>
-  <link rel="stylesheet" href="styles.css?v=11.05.26.20" />
 </head>
 <body class="detail-page">
   <header class="site-header"><a class="brand" href="index.html#top" aria-label="Edwin Arevalo home"><span>Edwin Arevalo</span><small>Furniture · Photography · Creative Work</small></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">Menu</button><nav class="main-nav" aria-label="Main navigation"><a href="index.html#top">Home</a><a href="furniture.html">Furniture</a><a href="photography.html">Photography</a><a href="other-work.html">Other Work</a><a href="about.html">About</a><a class="nav-contact" href="contact.html">Contact</a></nav></header>

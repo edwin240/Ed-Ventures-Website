@@ -2,6 +2,21 @@ ErrorDocument 404 /404.html
 
 RewriteEngine On
 
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|php|js|css|json)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# Redirect the old domain directly to the matching clean URL on the new domain.
+RewriteCond %{HTTP_HOST} ^(www\.)?edwinslens\.com$ [NC]
+RewriteRule ^index\.html$ https://edwinarevalo.com/ [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^(www\.)?edwinslens\.com$ [NC]
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+RewriteRule ^ https://edwinarevalo.com/%1 [R=301,L,NE,QSA]
+RewriteCond %{HTTP_HOST} ^(www\.)?edwinslens\.com$ [NC]
+RewriteRule ^(.*)$ https://edwinarevalo.com/$1 [R=301,L,NE]
+
 # Redirect /page.html to /page (keeps query strings, e.g. detail?item=...)
 RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L,NE,QSA]
@@ -9,6 +24,9 @@ RewriteRule ^ /%1 [R=301,L,NE,QSA]
 # Redirect /index.html to /
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
 RewriteRule ^index\.html$ / [R=301,L]
+
+# Serve product details with server-rendered share metadata.
+RewriteRule ^detail/?$ detail.php [L,QSA]
 
 # Serve /page from /page.html
 RewriteCond %{REQUEST_FILENAME} !-f

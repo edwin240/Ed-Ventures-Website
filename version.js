@@ -1,3 +1,3 @@
-/** Bump for script.js cache invalidation; keep stylesheet URL versions in sync across HTML pages. */
-const ASSET_VERSION = '11.05.26.20';
+/** Update the stylesheet link versions before release; change this for scripts and images. */
+const ASSET_VERSION = '2026.11.30.1';
 const GOOGLE_ANALYTICS_ID = 'G-0P8BPLH56Y';

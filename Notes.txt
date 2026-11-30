@@ -52,3 +52,10 @@ make navigation bar buttons larger
 change name to edwinarevalo.com
 add small photo icon logo to website preview thing
 add Willy dinning room table to website (come up with name) magnum opus
+
+11/29/26
+*add favicon to safari browser 
+*add images when links are sent (Link preview) 
+*add version based caching 
+make images more clickable 
+add catelog page scrolling 

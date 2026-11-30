@@ -59,5 +59,3 @@ add Willy dinning room table to website (come up with name) magnum opus
 *add version based caching 
 make images more clickable 
 add catelog page scrolling 
-
-Okay I would now like to add the ability to scroll through product images on the catelog pages. Specifically on moble I would like the abiliy to swipe through the images. 

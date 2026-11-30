@@ -668,8 +668,183 @@ document.querySelectorAll('.catalog-card').forEach((card) => {
   });
 });
 
+// On mobile, catalog cards can swipe through up to five images per product.
+const catalogCarouselStates = new Map();
+const catalogImageSetRequests = new Map();
+const CATALOG_IMAGE_LIMIT = 5;
+
+const loadCatalogImageSet = (source) => {
+  if (!catalogImageSetRequests.has(source)) {
+    const manifestUrl = new URL(source, window.location.href);
+    manifestUrl.searchParams.set('v', ASSET_VERSION);
+    const request = fetch(manifestUrl).then((response) => {
+      if (!response.ok) throw new Error(`Could not load ${source}`);
+      return response.json();
+    });
+    catalogImageSetRequests.set(source, request);
+  }
+  return catalogImageSetRequests.get(source);
+};
+
+const loadCatalogSlide = (state, index) => {
+  const slide = state.slides[index];
+  if (!slide || slide.image.getAttribute('src')) return;
+  slide.image.loading = 'eager';
+  slide.image.src = slide.source;
+};
+
+const showCatalogImage = (state, index, animate = true) => {
+  state.currentIndex = Math.max(0, Math.min(index, state.images.length - 1));
+  loadCatalogSlide(state, state.currentIndex);
+  loadCatalogSlide(state, state.currentIndex + 1);
+  state.track.style.transition = animate ? 'transform 320ms cubic-bezier(.22,.61,.36,1)' : 'none';
+  state.track.style.transform = `translate3d(${-state.currentIndex * 100}%, 0, 0)`;
+  state.dots.querySelectorAll('span').forEach((dot, dotIndex) => {
+    const isActive = dotIndex === state.currentIndex;
+    dot.classList.toggle('active', isActive);
+  });
+};
+
+const initializeCatalogCarousel = async (card) => {
+  const existingState = catalogCarouselStates.get(card);
+  if (existingState) {
+    showCatalogImage(existingState, 0);
+    return;
+  }
+  const item = items[card.dataset.item];
+  const source = item && productData.imageSets[item[ITEM.IMAGE_SET]];
+  if (typeof source !== 'string') return;
+
+  try {
+    const manifest = await loadCatalogImageSet(source);
+    if (!mobileNavigationQuery.matches) return;
+    if (!Array.isArray(manifest.full) || !manifest.full.length) {
+      throw new Error(`Image manifest ${source} does not contain full-size images`);
+    }
+
+    const image = card.querySelector('img');
+    const frame = document.createElement('div');
+    frame.className = 'catalog-image-frame';
+    image.parentNode.insertBefore(frame, image);
+    const track = document.createElement('div');
+    track.className = 'catalog-image-track';
+    frame.appendChild(track);
+
+    const manifestFolder = source.substring(0, source.lastIndexOf('/') + 1);
+    const images = manifest.full.slice(0, CATALOG_IMAGE_LIMIT).map((filename) => {
+      const imageUrl = new URL(`${manifestFolder}${filename}`, window.location.href);
+      imageUrl.searchParams.set('v', ASSET_VERSION);
+      return imageUrl.toString();
+    });
+    const slides = images.map((imageUrl, index) => {
+      const slide = document.createElement('div');
+      slide.className = 'catalog-image-slide';
+      const slideImage = index === 0 ? image : document.createElement('img');
+      if (index > 0) {
+        slideImage.alt = `${image.alt}, image ${index + 1}`;
+        slideImage.draggable = false;
+        slideImage.decoding = 'async';
+      }
+      slide.appendChild(slideImage);
+      track.appendChild(slide);
+      return { image: slideImage, source: imageUrl };
+    });
+
+    const soldBadge = card.querySelector('.sold-badge');
+    if (soldBadge) frame.appendChild(soldBadge);
+
+    const dots = document.createElement('div');
+    dots.className = 'catalog-image-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    images.forEach((_, index) => {
+      const dot = document.createElement('span');
+      dot.classList.toggle('active', index === 0);
+      dots.appendChild(dot);
+    });
+    if (images.length > 1) frame.appendChild(dots);
+
+    const state = {
+      image,
+      track,
+      slides,
+      originalSource: image.getAttribute('src'),
+      images,
+      dots,
+      currentIndex: 0,
+      pointerStart: null,
+      suppressClick: false
+    };
+    catalogCarouselStates.set(card, state);
+    showCatalogImage(state, 0);
+
+    frame.addEventListener('pointerdown', (event) => {
+      state.suppressClick = false;
+      if (event.pointerType === 'touch') {
+        state.pointerStart = { x: event.clientX, y: event.clientY };
+        state.track.style.transition = 'none';
+      }
+    });
+    frame.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'touch' || !state.pointerStart) return;
+      const deltaX = event.clientX - state.pointerStart.x;
+      const deltaY = event.clientY - state.pointerStart.y;
+      if (Math.abs(deltaX) <= Math.abs(deltaY)) return;
+      event.preventDefault();
+      const atBoundary = (state.currentIndex === 0 && deltaX > 0)
+        || (state.currentIndex === state.slides.length - 1 && deltaX < 0);
+      const resistance = atBoundary ? 0.35 : 1;
+      const offset = -state.currentIndex * frame.clientWidth + deltaX * resistance;
+      frame.classList.toggle('is-turning-next', deltaX < 0);
+      frame.classList.toggle('is-turning-previous', deltaX > 0);
+      state.track.style.transform = `translate3d(${offset}px, 0, 0)`;
+    }, { passive: false });
+    frame.addEventListener('pointerup', (event) => {
+      if (event.pointerType !== 'touch' || !state.pointerStart) return;
+      const deltaX = event.clientX - state.pointerStart.x;
+      const deltaY = event.clientY - state.pointerStart.y;
+      state.pointerStart = null;
+      frame.classList.remove('is-turning-next', 'is-turning-previous');
+      const isSwipe = Math.abs(deltaX) >= 45 && Math.abs(deltaX) > Math.abs(deltaY);
+      state.suppressClick = isSwipe;
+      showCatalogImage(state, state.currentIndex + (isSwipe ? (deltaX < 0 ? 1 : -1) : 0));
+    });
+    frame.addEventListener('pointercancel', () => {
+      state.pointerStart = null;
+      frame.classList.remove('is-turning-next', 'is-turning-previous');
+      showCatalogImage(state, state.currentIndex);
+    });
+    frame.addEventListener('click', (event) => {
+      if (!state.suppressClick) return;
+      state.suppressClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    });
+  } catch (error) {
+    console.error(`Could not load catalog images for ${card.dataset.item}:`, error);
+  }
+};
+
+if (mobileNavigationQuery.matches) {
+  catalogCards.forEach((card) => initializeCatalogCarousel(card));
+}
+mobileNavigationQuery.addEventListener('change', (event) => {
+  if (event.matches) {
+    catalogCards.forEach((card) => initializeCatalogCarousel(card));
+    return;
+  }
+  catalogCarouselStates.forEach((state) => {
+    state.currentIndex = 0;
+    state.image.src = state.originalSource;
+    state.track.style.transition = 'none';
+    state.track.style.transform = 'translate3d(0, 0, 0)';
+    state.dots.querySelectorAll('span').forEach((dot, index) => {
+      dot.classList.toggle('active', index === 0);
+    });
+  });
+});
+
 // ---------------------------------------------------------------------------
-// Detail-page gallery (detail.php only)
+// Detail-page gallery (detail.php and static detail.html)
 // Loads images from images.json manifests or fallback URL arrays, then builds
 // a swipeable carousel with a thumbnail strip below.
 // ---------------------------------------------------------------------------

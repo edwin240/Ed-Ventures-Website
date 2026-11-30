@@ -63,6 +63,8 @@ footer { position:relative; display:grid; grid-template-columns:1.5fr 1fr 1.1fr 
 @media (min-width:761px) { .catalog-image-slide:not(:first-child) { display:none; } }
 @media (max-width:760px) {
   .catalog-image-frame { overflow:hidden; touch-action:pan-y; }
+  .catalog-card:hover img,
+  .catalog-card:hover .sold-badge { transform:none; }
   .catalog-image-slide::after { position:absolute; inset:0; pointer-events:none; opacity:0; content:""; transition:opacity .18s ease; }
   .catalog-image-frame.is-turning-next .catalog-image-slide::after { background:linear-gradient(90deg,transparent 65%,rgba(0,0,0,.2)); opacity:1; }
   .catalog-image-frame.is-turning-previous .catalog-image-slide::after { background:linear-gradient(270deg,transparent 65%,rgba(0,0,0,.2)); opacity:1; }

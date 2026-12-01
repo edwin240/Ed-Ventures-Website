@@ -1,10 +1,9 @@
 {
   "full": [
-    "Graduation-share.jpg",
     "Graduation-1.avif",
+    "Graduation-1a.avif",
+    "Graduation-1b.avif",
     "Graduation-2.avif",
-    "Graduation-3.avif",
-    "Graduation-4.avif",
     "Graduation-5.avif",
     "Graduation-6.avif",
     "Graduation-7.avif",
@@ -27,11 +26,10 @@
     "Graduation-24.avif"
   ],
   "thumbs": [
-    "Graduation-share_Thumb-0.avif",
     "Graduation_Thumb-1.avif",
+    "Graduation_Thumb-1a.avif",
+    "Graduation_Thumb-1b.avif",
     "Graduation_Thumb-2.avif",
-    "Graduation_Thumb-3.avif",
-    "Graduation_Thumb-4.avif",
     "Graduation_Thumb-5.avif",
     "Graduation_Thumb-6.avif",
     "Graduation_Thumb-7.avif",
@@ -52,5 +50,8 @@
     "Graduation_Thumb-22.avif",
     "Graduation_Thumb-23.avif",
     "Graduation_Thumb-24.avif"
+  ],
+  "share": [
+    "Graduation-share.jpg"
   ]
 }

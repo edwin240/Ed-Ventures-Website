@@ -1,7 +1,7 @@
 {
   "full": [
-    "Couples-share.jpg",
     "Couples-1.avif",
+    "Couples-1a.avif",
     "Couples-2.avif",
     "Couples-3.avif",
     "Couples-4.avif",
@@ -11,12 +11,11 @@
     "Couples-8.avif",
     "Couples-9.avif",
     "Couples-10.avif",
-    "Couples-11.avif",
     "Couples-12.avif"
   ],
   "thumbs": [
-    "Couples-share_Thumb-0.avif",
     "Couples_Thumb-1.avif",
+    "Couples_Thumb-1a.avif",
     "Couples_Thumb-2.avif",
     "Couples_Thumb-3.avif",
     "Couples_Thumb-4.avif",
@@ -26,7 +25,9 @@
     "Couples_Thumb-8.avif",
     "Couples_Thumb-9.avif",
     "Couples_Thumb-10.avif",
-    "Couples_Thumb-11.avif",
     "Couples_Thumb-12.avif"
+  ],
+  "share": [
+    "Couples-share.jpg"
   ]
 }

@@ -1,6 +1,5 @@
 {
   "full": [
-    "Oak_Dresser-share.jpg",
     "Oak_Dresser-1.avif",
     "Oak_Dresser-2.avif",
     "Oak_Dresser-3.avif",
@@ -15,7 +14,6 @@
     "Oak_Dresser-12.avif"
   ],
   "thumbs": [
-    "Oak_Dresser-share_Thumb-0.avif",
     "Oak_Dresser_Thumb-1.avif",
     "Oak_Dresser_Thumb-2.avif",
     "Oak_Dresser_Thumb-3.avif",
@@ -28,5 +26,8 @@
     "Oak_Dresser_Thumb-10.avif",
     "Oak_Dresser_Thumb-11.avif",
     "Oak_Dresser_Thumb-12.avif"
+  ],
+  "share": [
+    "Oak_Dresser-share.jpg"
   ]
 }

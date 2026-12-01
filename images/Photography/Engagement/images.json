@@ -1,6 +1,5 @@
 {
   "full": [
-    "Engagement-share.jpg",
     "Engagement-1.avif",
     "Engagement-2.avif",
     "Engagement-3.avif",
@@ -37,7 +36,6 @@
     "Engagement-34.avif"
   ],
   "thumbs": [
-    "Engagement-share_Thumb-0.avif",
     "Engagement_Thumb-1.avif",
     "Engagement_Thumb-2.avif",
     "Engagement_Thumb-3.avif",
@@ -72,5 +70,8 @@
     "Engagement_Thumb-32.avif",
     "Engagement_Thumb-33.avif",
     "Engagement_Thumb-34.avif"
+  ],
+  "share": [
+    "Engagement-share.jpg"
   ]
 }

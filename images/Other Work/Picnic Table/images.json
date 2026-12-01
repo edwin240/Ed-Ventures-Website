@@ -1,6 +1,5 @@
 {
   "full": [
-    "Picnic_Table-share.jpg",
     "Picnic_Table-1.avif",
     "Picnic_Table-2.avif",
     "Picnic_Table-3.avif",
@@ -18,7 +17,6 @@
     "Picnic_Table-15.avif"
   ],
   "thumbs": [
-    "Picnic_Table-share_Thumb-0.avif",
     "Picnic_Table_Thumb-1.avif",
     "Picnic_Table_Thumb-2.avif",
     "Picnic_Table_Thumb-3.avif",
@@ -34,5 +32,8 @@
     "Picnic_Table_Thumb-13.avif",
     "Picnic_Table_Thumb-14.avif",
     "Picnic_Table_Thumb-15.avif"
+  ],
+  "share": [
+    "Picnic_Table-share.jpg"
   ]
 }

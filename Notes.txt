@@ -65,3 +65,4 @@ make images more clickable
 **edit elm photos better
 **reduce loading screen
 prefetch the whole detail page,  rendering the product title, details, and first gallery image directly in detail.php
+fix link preview image selection 

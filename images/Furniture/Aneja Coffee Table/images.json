@@ -1,6 +1,5 @@
 {
   "full": [
-    "Aneja_Coffee_Table-share.jpg",
     "Aneja_Coffee_Table-1.avif",
     "Aneja_Coffee_Table-2.avif",
     "Aneja_Coffee_Table-3.avif",
@@ -15,7 +14,6 @@
     "Aneja_Coffee_Table-12.avif"
   ],
   "thumbs": [
-    "Aneja_Coffee_Table-share_Thumb-0.avif",
     "Aneja_Coffee_Table_Thumb-1.avif",
     "Aneja_Coffee_Table_Thumb-2.avif",
     "Aneja_Coffee_Table_Thumb-3.avif",
@@ -28,5 +26,8 @@
     "Aneja_Coffee_Table_Thumb-10.avif",
     "Aneja_Coffee_Table_Thumb-11.avif",
     "Aneja_Coffee_Table_Thumb-12.avif"
+  ],
+  "share": [
+    "Aneja_Coffee_Table-share.jpg"
   ]
 }

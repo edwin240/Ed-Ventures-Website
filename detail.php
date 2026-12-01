@@ -44,13 +44,36 @@ if (is_string($imageSet)) {
 
   $imageDirectory = dirname($imageSet);
   $firstImage = $imageManifest['full'][0];
-  $shareFilename = preg_replace('/-\d+$/', '', pathinfo($firstImage, PATHINFO_FILENAME)) . '-share.jpg';
-  $shareImagePath = $imageDirectory . '/' . $shareFilename;
-  $localShareImage = __DIR__ . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $shareImagePath);
-  if (!is_file($localShareImage)) {
-    $shareImagePath = $imageDirectory . '/' . $firstImage;
-    $imageType = 'image/avif';
+  $shareImagePath = null;
+  $shareFilename = $imageManifest['share'][0] ?? null;
+  if (is_string($shareFilename) && $shareFilename !== '') {
+    $candidateSharePath = $imageDirectory . '/' . $shareFilename;
+    $localCandidateSharePath = __DIR__ . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $candidateSharePath);
+    if (is_file($localCandidateSharePath)) {
+      $shareImagePath = $candidateSharePath;
+    }
   }
+  if ($shareImagePath === null) {
+    $firstImageStem = pathinfo($firstImage, PATHINFO_FILENAME);
+    $legacyShareFilename = preg_replace('/-\d+[a-z]?$/i', '', $firstImageStem) . '-share.jpg';
+    $candidateSharePath = $imageDirectory . '/' . $legacyShareFilename;
+    $localCandidateSharePath = __DIR__ . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $candidateSharePath);
+    if (is_file($localCandidateSharePath)) {
+      $shareImagePath = $candidateSharePath;
+    }
+  }
+  if ($shareImagePath === null) {
+    $shareImagePath = $imageDirectory . '/' . $firstImage;
+  }
+  $imageTypes = [
+    'avif' => 'image/avif',
+    'jpeg' => 'image/jpeg',
+    'jpg' => 'image/jpeg',
+    'png' => 'image/png',
+    'webp' => 'image/webp',
+  ];
+  $imageExtension = strtolower(pathinfo($shareImagePath, PATHINFO_EXTENSION));
+  $imageType = $imageTypes[$imageExtension] ?? 'application/octet-stream';
   $imageUrl = 'https://edwinarevalo.com/' . implode('/', array_map('rawurlencode', explode('/', trim($shareImagePath, '/'))));
 } elseif (isset($imageSet[0]) && is_string($imageSet[0])) {
   $remoteImage = $imageSet[0];

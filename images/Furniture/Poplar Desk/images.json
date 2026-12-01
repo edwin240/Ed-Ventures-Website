@@ -1,6 +1,5 @@
 {
   "full": [
-    "Poplar_Desk-share.jpg",
     "Poplar_Desk-1.avif",
     "Poplar_Desk-2.avif",
     "Poplar_Desk-3.avif",
@@ -18,7 +17,6 @@
     "Poplar_Desk-15.avif"
   ],
   "thumbs": [
-    "Poplar_Desk-share_Thumb-0.avif",
     "Poplar_Desk_Thumb-1.avif",
     "Poplar_Desk_Thumb-2.avif",
     "Poplar_Desk_Thumb-3.avif",
@@ -34,5 +32,8 @@
     "Poplar_Desk_Thumb-13.avif",
     "Poplar_Desk_Thumb-14.avif",
     "Poplar_Desk_Thumb-15.avif"
+  ],
+  "share": [
+    "Poplar_Desk-share.jpg"
   ]
 }

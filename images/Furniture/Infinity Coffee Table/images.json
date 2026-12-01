@@ -1,6 +1,5 @@
 {
   "full": [
-    "Infinity_Coffee_Table-share.jpg",
     "Infinity_Coffee_Table-1.avif",
     "Infinity_Coffee_Table-2.avif",
     "Infinity_Coffee_Table-3.avif",
@@ -15,7 +14,6 @@
     "Infinity_Coffee_Table-12.avif"
   ],
   "thumbs": [
-    "Infinity_Coffee_Table-share_Thumb-0.avif",
     "Infinity_Coffee_Table_Thumbs-1.avif",
     "Infinity_Coffee_Table_Thumbs-2.avif",
     "Infinity_Coffee_Table_Thumbs-3.avif",
@@ -28,5 +26,8 @@
     "Infinity_Coffee_Table_Thumbs-10.avif",
     "Infinity_Coffee_Table_Thumbs-11.avif",
     "Infinity_Coffee_Table_Thumbs-12.avif"
+  ],
+  "share": [
+    "Infinity_Coffee_Table-share.jpg"
   ]
 }

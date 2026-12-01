@@ -1,6 +1,5 @@
 {
   "full": [
-    "Walnut_Computer_Desk-share.jpg",
     "Walnut_Computer_Desk-1.avif",
     "Walnut_Computer_Desk-2.avif",
     "Walnut_Computer_Desk-3.avif",
@@ -18,7 +17,6 @@
     "Walnut_Computer_Desk-15.avif"
   ],
   "thumbs": [
-    "Walnut_Computer_Desk-share_Thumb-0.avif",
     "Walnut_Computer_Desk_Thumb-1.avif",
     "Walnut_Computer_Desk_Thumb-2.avif",
     "Walnut_Computer_Desk_Thumb-3.avif",
@@ -34,5 +32,8 @@
     "Walnut_Computer_Desk_Thumb-13.avif",
     "Walnut_Computer_Desk_Thumb-14.avif",
     "Walnut_Computer_Desk_Thumb-15.avif"
+  ],
+  "share": [
+    "Walnut_Computer_Desk-share.jpg"
   ]
 }

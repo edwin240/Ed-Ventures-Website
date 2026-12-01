@@ -61,5 +61,7 @@ make images more clickable
 *add catelog page scrolling 
 
 11/30/26 
-catelog scrolling is glitchy fix it. 
-edit elm photos better
+**catelog scrolling is glitchy fix it. 
+**edit elm photos better
+**reduce loading screen
+prefetch the whole detail page,  rendering the product title, details, and first gallery image directly in detail.php

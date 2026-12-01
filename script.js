@@ -623,6 +623,8 @@ if (featuredGrid) {
 }
 
 // Populate catalog cards from items{} and make the whole card clickable.
+const CATALOG_DETAIL_PREVIEW_KEY = 'catalog-detail-preview';
+
 const rememberCatalogReturn = (detailLink) => {
   const activeFilter = document.querySelector('.filter-button.active');
   const filter = activeFilter?.dataset.availability || activeFilter?.dataset.filter || 'all';
@@ -654,19 +656,37 @@ document.querySelectorAll('.catalog-card').forEach((card) => {
     if (!event.target.closest('a')) {
       trackItemSelection(itemId);
       rememberCatalogReturn(detailLink);
+      rememberCatalogPreview(card, itemId);
       window.location.href = detailLink.href;
     }
   });
-  detailLink.addEventListener('click', () => rememberCatalogReturn(detailLink));
+  detailLink.addEventListener('click', () => {
+    rememberCatalogReturn(detailLink);
+    rememberCatalogPreview(card, itemId);
+  });
   card.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       trackItemSelection(itemId);
       rememberCatalogReturn(detailLink);
+      rememberCatalogPreview(card, itemId);
       window.location.href = detailLink.href;
     }
   });
 });
+
+const rememberCatalogPreview = (card, itemId) => {
+  const image = card.querySelector('.catalog-image-slide img, img');
+  if (!image?.getAttribute('src')) return;
+  try {
+    sessionStorage.setItem(CATALOG_DETAIL_PREVIEW_KEY, JSON.stringify({
+      itemId,
+      imageUrl: new URL(image.getAttribute('src'), window.location.href).href
+    }));
+  } catch (error) {
+    console.warn('Could not share the catalog preview with the detail page:', error);
+  }
+};
 
 // On mobile, catalog cards can swipe through up to five images per product.
 const catalogCarouselStates = new Map();
@@ -858,6 +878,30 @@ if (detailImage) {
   // URL param: detail?item=product-slug
   const itemId = new URLSearchParams(window.location.search).get('item');
   const item = items[itemId] || items['cherry-dining-table'];
+  let catalogPreviewUrl = null;
+  try {
+    const storedPreview = sessionStorage.getItem(CATALOG_DETAIL_PREVIEW_KEY);
+    if (storedPreview) {
+      const preview = JSON.parse(storedPreview);
+      if (preview.itemId === itemId && typeof preview.imageUrl === 'string') {
+        const previewUrl = new URL(preview.imageUrl, window.location.href);
+        if (previewUrl.origin === window.location.origin) {
+          catalogPreviewUrl = previewUrl.href;
+          detailImage.src = catalogPreviewUrl;
+          detailImage.fetchPriority = 'high';
+        }
+      }
+      sessionStorage.removeItem(CATALOG_DETAIL_PREVIEW_KEY);
+    }
+  } catch (error) {
+    console.warn('Could not restore the catalog image preview:', error);
+  }
+  document.title = `${item[ITEM.TITLE]} | Edwin Arevalo`;
+  document.querySelector('#detail-kicker').textContent = item[ITEM.CATEGORY];
+  document.querySelector('#detail-title').textContent = item[ITEM.TITLE];
+  document.querySelector('#detail-price').textContent = displayPrice(item);
+  document.querySelector('#detail-description').textContent = item[ITEM.DESCRIPTION];
+  document.querySelector('#detail-specs').textContent = item[ITEM.SPECS];
   const canonicalLink = document.querySelector('link[rel="canonical"]');
   if (canonicalLink) {
     const canonicalItemId = items[itemId] ? itemId : 'cherry-dining-table';
@@ -891,12 +935,16 @@ if (detailImage) {
   }
   const images = Array.isArray(imageSet) ? imageSet : imageSet.full;
   const thumbnails = Array.isArray(imageSet) ? imageSet : imageSet.thumbs;
-  document.title = `${item[ITEM.TITLE]} | Edwin Arevalo`;
-  document.querySelector('#detail-kicker').textContent = item[ITEM.CATEGORY];
-  document.querySelector('#detail-title').textContent = item[ITEM.TITLE];
-  document.querySelector('#detail-price').textContent = displayPrice(item);
-  document.querySelector('#detail-description').textContent = item[ITEM.DESCRIPTION];
-  document.querySelector('#detail-specs').textContent = item[ITEM.SPECS];
+  if (catalogPreviewUrl && images.length) {
+    const previewUrl = new URL(catalogPreviewUrl);
+    const firstImageUrl = new URL(images[0], window.location.href);
+    if (previewUrl.pathname === firstImageUrl.pathname) {
+      images[0] = catalogPreviewUrl;
+    } else {
+      detailImage.removeAttribute('src');
+      catalogPreviewUrl = null;
+    }
+  }
   const backLink = document.querySelector('#back-link');
   backLink.href = item[ITEM.CATEGORY] === 'Furniture' ? 'furniture.html' : item[ITEM.CATEGORY] === 'Photography' ? 'photography.html' : 'other-work.html';
   const returnParams = new URLSearchParams(window.location.search);

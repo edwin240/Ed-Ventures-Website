@@ -487,13 +487,12 @@ const applySoldToCatalogCard = (card, item) => {
 // Product and gallery data is JSON so the detail page and PHP share previews read the same source.
 const PRODUCT_DATA_JSON = String.raw`{
   "items": {
-    "cherry-dining-table": ["sold", "Furniture", "8ft River Dining Table", "$4,800", "96 in L × 48 in W × 30 in H", "Aneja_Dining_Table", "Black Cherry · Dining", "A statement dining table shaped from rich cherry with a natural live edge and a dark resin river. Built for long dinners and everyday life."],
-    "elm-dining-table": ["sold", "Furniture", "Elm Dining Table", "$5,100", "80 in L × 44 in W × 30 in H", "Elm_Dining_Table", "Siberian Elm · Dining", "An 80 × 44-inch dining table crafted from Siberian elm, with natural grain that brings warmth and character to the generously sized top. At 30 inches high, it is made for everyday dining and shared gatherings. This piece has sold; contact us to discuss a custom table inspired by it."],
+    "cherry-dining-table": ["sold", "Furniture", "8ft River Dining Table", "$4,550", "96 in L × 48 in W × 30 in H", "Aneja_Dining_Table", "Black Cherry · Dining", "A statement dining table shaped from rich cherry with a natural live edge and a dark resin river. Built for long dinners and everyday life."],
+    "elm-dining-table": ["sold", "Furniture", "Elm Dining Table", "$4,750", "80 in L × 44 in W × 30 in H", "Elm_Dining_Table", "Siberian Elm · Dining", "An 80 × 44-inch dining table crafted from Siberian elm, with natural grain that brings warmth and character to the generously sized top. At 30 inches high, it is made for everyday dining and shared gatherings. This piece has sold; contact us to discuss a custom table inspired by it."],
     "waterfall-coffee-table": ["sold", "Furniture", "XL Waterfall Coffee Table", "$3,850", "68 in L × 30 in W × 16 in H", "Aneja_Coffee_Table", "Black Cherry · Living room", "A low-profile live edge coffee table that brings the grain and character of the slab into focus. Finished with durable natural oil."],
     "poplar-desk": ["sold", "Furniture", "Adjustable Live Edge Computer Desk", "$1,950", "76 in L × 28.5 in W × 26-56 in H", "Poplar_Desk", "Poplar · Office", "A live-edge adjustable height poplar computer desk with a black resin river running through the slab. Built for daily work with a durable finish and a surface made to hold up to monitors, books, and everyday use. Features adjustable height with dual motor legs that can withstand up to 500lbs"],
     "walnut-computer-desk": ["sold", "Furniture", "Walnut Live Edge Computer Desk", "$2,150", "68 in L × 26 in W × 26-56 in H", "Walnut_Computer_Desk", "Walnut · Office", "A walnut live-edge computer desk shaped to show the natural movement of the slab. Finished for everyday use with room to work comfortably and display the warmth of the wood."],
-    "infinity-coffee-table": ["available", "Furniture", "\"Infinity\" Coffee Table", "$2,000", "48 in L × 29 in W × 16 in H", "Infinity_Coffee_Table", "Olivewood · Living Room", "An olivewood coffee table with a sculptural \"infinity\" form steel base. The flowing silhouette and rich olivewood grain make it a focal point for a living room while staying low and practical for everyday use. The base is made from a single piece of 2 inch square steel that wraps around, connecting where it started to create a infinite loop. Entirely handmade in Rockville, MD this piece is completely original and one-of-one. There will never be another piece like this anywhere in the world."],
-    "maple-console-table": ["available", "Furniture", "Maple Console Table", "$1,150", "54 in L × 14 in W × 30 in H", "furniture", "Maple · Entryway", "A slim console table with a clean silhouette and a broad maple top. Designed for hallways, studios, and thoughtful display."],
+    "infinity-coffee-table": ["available", "Furniture", "\"Infinity\" Coffee Table", "$2,100", "48 in L × 29 in W × 16 in H", "Infinity_Coffee_Table", "Olivewood · Living Room", "An olivewood coffee table with a sculptural \"infinity\" form steel base. The flowing silhouette and rich olivewood grain make it a focal point for a living room while staying low and practical for everyday use. The base is made from a single piece of 2 inch square steel that wraps around, connecting where it started to create a infinite loop. Entirely handmade in Rockville, MD this piece is completely original and one-of-one. There will never be another piece like this anywhere in the world."],
     "corporate-headshots": ["available", "Photography", "Corporate Headshots", "From $200", "60–90 minute session · 8 edited images", "Headshots", "People · Professional", "Polished, relaxed headshots for teams, founders, and professionals. Includes planning, a focused studio or on-location session, and edited final images."],
     "engagement-session": ["available", "Photography", "Engagement Session", "From $300", "90 minute session · ~35 edited images", "Engagement", "People · Couples", "A relaxed outdoor session that captures your connection without forcing the moment. We will plan a location and simple visual direction together."],
     "graduation-photoshoot": ["available", "Photography", "Graduation Shoot", "From $250", "90 minute session · 25 edited images", "Graduation", "People · Celebration", "A confident, expressive graduation session that feels like you. We focus on the milestone, your personality, and the photos that will still feel current years from now."],
@@ -517,11 +516,6 @@ const PRODUCT_DATA_JSON = String.raw`{
     "live-edge-coffee-table": "waterfall-coffee-table"
   },
   "imageSets": {
-    "furniture": [
-      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=90",
-      "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1400&q=90",
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=90"
-    ],
     "Aneja_Dining_Table": "images/Furniture/Aneja Dining Table/images.json",
     "Elm_Dining_Table": "images/Furniture/Elm Dining Table/images.json",
     "Aneja_Coffee_Table": "images/Furniture/Aneja Coffee Table/images.json",
@@ -536,25 +530,8 @@ const PRODUCT_DATA_JSON = String.raw`{
     "Picnic_Table": "images/Other Work/Picnic Table/images.json",
     "Red_Oak_Dresser": "images/Other Work/Red Oak Dresser/images.json",
     "Cutting_Boards": "images/Other Work/Cutting Boards/images.json",
-    "people": [
-      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=90",
-      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=90",
-      "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=90"
-    ],
-    "business": [
-      "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=90",
-      "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1400&q=90",
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=90"
-    ],
-    "creative": [
-      "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1400&q=90",
-      "https://images.unsplash.com/photo-1523726491678-bf852e717f6a?auto=format&fit=crop&w=1400&q=90",
-      "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1400&q=90"
-    ],
     "spaces": [
-      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=90",
-      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1400&q=90",
-      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=90"
+      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=90"
     ]
   }
 }`;
@@ -578,6 +555,31 @@ const trackItemSelection = (itemId) => {
     }]
   });
 };
+
+const landingPhotographyServiceIds = [
+  'corporate-headshots',
+  'engagement-session',
+  'graduation-photoshoot',
+  'birthday-photoshoot',
+  'couples-photoshoot'
+];
+const photographyServiceList = document.querySelector('#photography-service-list');
+
+if (photographyServiceList) {
+  landingPhotographyServiceIds.forEach((itemId) => {
+    const item = items[itemId];
+    if (!item || item[ITEM.CATEGORY] !== 'Photography') {
+      console.error(`Missing photography item data for landing-page service: ${itemId}`);
+      return;
+    }
+
+    const title = document.createElement('span');
+    title.textContent = item[ITEM.TITLE];
+    const price = document.createElement('span');
+    price.textContent = item[ITEM.PRICE];
+    photographyServiceList.append(title, price);
+  });
+}
 
 document.addEventListener('click', (event) => {
   const clickedElement = event.target instanceof Element ? event.target : null;
@@ -623,6 +625,8 @@ if (featuredGrid) {
 }
 
 // Populate catalog cards from items{} and make the whole card clickable.
+const CATALOG_DETAIL_PREVIEW_KEY = 'catalog-detail-preview';
+
 const rememberCatalogReturn = (detailLink) => {
   const activeFilter = document.querySelector('.filter-button.active');
   const filter = activeFilter?.dataset.availability || activeFilter?.dataset.filter || 'all';
@@ -643,9 +647,28 @@ document.querySelectorAll('.catalog-card').forEach((card) => {
   const itemId = card.dataset.item || card.querySelector('a[href*="item="]')?.href.split('item=')[1];
   const item = items[itemId];
   if (!item) return;
-  card.querySelector('h3').textContent = item[ITEM.TITLE];
-  card.querySelector('.card-info p').textContent = item[ITEM.LABEL] || item[ITEM.CATEGORY];
-  card.querySelector('.card-info strong').textContent = displayPrice(item);
+  const cardInfo = card.querySelector('.card-info');
+  const title = cardInfo.querySelector('h3');
+  const label = cardInfo.querySelector('p');
+  const price = cardInfo.querySelector('strong');
+  title.textContent = item[ITEM.TITLE];
+  label.textContent = item[ITEM.LABEL] || item[ITEM.CATEGORY];
+  price.textContent = displayPrice(item);
+
+  const titleRow = document.createElement('div');
+  titleRow.className = 'card-title-row';
+  titleRow.append(title, price);
+
+  const accentRow = document.createElement('div');
+  accentRow.className = 'card-accent-row';
+  accentRow.append(label);
+  if (item[ITEM.SPECS]) {
+    const specs = document.createElement('small');
+    specs.className = 'card-specs';
+    specs.textContent = item[ITEM.SPECS];
+    accentRow.append(specs);
+  }
+  cardInfo.replaceChildren(titleRow, accentRow);
   applySoldToCatalogCard(card, item);
   const detailLink = card.querySelector('a[href*="item="]');
   card.setAttribute('tabindex', '0');
@@ -654,19 +677,37 @@ document.querySelectorAll('.catalog-card').forEach((card) => {
     if (!event.target.closest('a')) {
       trackItemSelection(itemId);
       rememberCatalogReturn(detailLink);
+      rememberCatalogPreview(card, itemId);
       window.location.href = detailLink.href;
     }
   });
-  detailLink.addEventListener('click', () => rememberCatalogReturn(detailLink));
+  detailLink.addEventListener('click', () => {
+    rememberCatalogReturn(detailLink);
+    rememberCatalogPreview(card, itemId);
+  });
   card.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       trackItemSelection(itemId);
       rememberCatalogReturn(detailLink);
+      rememberCatalogPreview(card, itemId);
       window.location.href = detailLink.href;
     }
   });
 });
+
+const rememberCatalogPreview = (card, itemId) => {
+  const image = card.querySelector('.catalog-image-slide img, img');
+  if (!image?.getAttribute('src')) return;
+  try {
+    sessionStorage.setItem(CATALOG_DETAIL_PREVIEW_KEY, JSON.stringify({
+      itemId,
+      imageUrl: new URL(image.getAttribute('src'), window.location.href).href
+    }));
+  } catch (error) {
+    console.warn('Could not share the catalog preview with the detail page:', error);
+  }
+};
 
 // On mobile, catalog cards can swipe through up to five images per product.
 const catalogCarouselStates = new Map();
@@ -858,6 +899,30 @@ if (detailImage) {
   // URL param: detail?item=product-slug
   const itemId = new URLSearchParams(window.location.search).get('item');
   const item = items[itemId] || items['cherry-dining-table'];
+  let catalogPreviewUrl = null;
+  try {
+    const storedPreview = sessionStorage.getItem(CATALOG_DETAIL_PREVIEW_KEY);
+    if (storedPreview) {
+      const preview = JSON.parse(storedPreview);
+      if (preview.itemId === itemId && typeof preview.imageUrl === 'string') {
+        const previewUrl = new URL(preview.imageUrl, window.location.href);
+        if (previewUrl.origin === window.location.origin) {
+          catalogPreviewUrl = previewUrl.href;
+          detailImage.src = catalogPreviewUrl;
+          detailImage.fetchPriority = 'high';
+        }
+      }
+      sessionStorage.removeItem(CATALOG_DETAIL_PREVIEW_KEY);
+    }
+  } catch (error) {
+    console.warn('Could not restore the catalog image preview:', error);
+  }
+  document.title = `${item[ITEM.TITLE]} | Edwin Arevalo`;
+  document.querySelector('#detail-kicker').textContent = item[ITEM.CATEGORY];
+  document.querySelector('#detail-title').textContent = item[ITEM.TITLE];
+  document.querySelector('#detail-price').textContent = displayPrice(item);
+  document.querySelector('#detail-description').textContent = item[ITEM.DESCRIPTION];
+  document.querySelector('#detail-specs').textContent = item[ITEM.SPECS];
   const canonicalLink = document.querySelector('link[rel="canonical"]');
   if (canonicalLink) {
     const canonicalItemId = items[itemId] ? itemId : 'cherry-dining-table';
@@ -891,12 +956,16 @@ if (detailImage) {
   }
   const images = Array.isArray(imageSet) ? imageSet : imageSet.full;
   const thumbnails = Array.isArray(imageSet) ? imageSet : imageSet.thumbs;
-  document.title = `${item[ITEM.TITLE]} | Edwin Arevalo`;
-  document.querySelector('#detail-kicker').textContent = item[ITEM.CATEGORY];
-  document.querySelector('#detail-title').textContent = item[ITEM.TITLE];
-  document.querySelector('#detail-price').textContent = displayPrice(item);
-  document.querySelector('#detail-description').textContent = item[ITEM.DESCRIPTION];
-  document.querySelector('#detail-specs').textContent = item[ITEM.SPECS];
+  if (catalogPreviewUrl && images.length) {
+    const previewUrl = new URL(catalogPreviewUrl);
+    const firstImageUrl = new URL(images[0], window.location.href);
+    if (previewUrl.pathname === firstImageUrl.pathname) {
+      images[0] = catalogPreviewUrl;
+    } else {
+      detailImage.removeAttribute('src');
+      catalogPreviewUrl = null;
+    }
+  }
   const backLink = document.querySelector('#back-link');
   backLink.href = item[ITEM.CATEGORY] === 'Furniture' ? 'furniture.html' : item[ITEM.CATEGORY] === 'Photography' ? 'photography.html' : 'other-work.html';
   const returnParams = new URLSearchParams(window.location.search);

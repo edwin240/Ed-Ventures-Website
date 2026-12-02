@@ -58,4 +58,13 @@ add Willy dinning room table to website (come up with name) magnum opus
 *add images when links are sent (Link preview) 
 *add version based caching 
 make images more clickable 
-add catelog page scrolling 
+*add catelog page scrolling 
+
+11/30/26 
+**catelog scrolling is glitchy fix it. 
+**edit elm photos better
+**reduce loading screen
+prefetch the whole detail page,  rendering the product title, details, and first gallery image directly in detail.php
+**fix link preview image selection 
+**Fixed manifest generator
+=**maybe-- go back to displaying dimension in catelog page (as well as session time in photography)

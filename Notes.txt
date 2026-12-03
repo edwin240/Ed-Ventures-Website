@@ -68,3 +68,9 @@ prefetch the whole detail page,  rendering the product title, details, and first
 **fix link preview image selection 
 **Fixed manifest generator
 =**maybe-- go back to displaying dimension in catelog page (as well as session time in photography)
+
+12/3/26
+figure out how to track users movements around website (GA4) more specifically what products are being viewed
+	it only says detail page on GA4 but what detail page?
+make all button on landing page two tone like the two main buttons (hover effect) 
+reduce and condense about page.
